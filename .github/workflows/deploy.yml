@@ -36,6 +36,17 @@ jobs:
         run: npm ci
 
       - name: Build
+        # Firebase web config is a public client config (not a secret);
+        # without it the app falls back to an empty-data stub.
+        env:
+          REACT_APP_FIREBASE_API_KEY: "AIzaSyAeTYgbjow7714i7DOKFIDnixm2BqOojNE"
+          REACT_APP_FIREBASE_AUTH_DOMAIN: "portfolio-one4.firebaseapp.com"
+          REACT_APP_FIREBASE_DATABASE_URL: "https://portfolio-one4.firebaseio.com"
+          REACT_APP_FIREBASE_PROJECT_ID: "portfolio-one4"
+          REACT_APP_FIREBASE_STORAGE_BUCKET: "portfolio-one4.appspot.com"
+          REACT_APP_FIREBASE_MESSAGING_SENDER_ID: "582711364657"
+          REACT_APP_FIREBASE_APP_ID: "1:582711364657:web:842759b563b46147a7d910"
+          REACT_APP_FIREBASE_MEASUREMENT_ID: "G-S0Q6MS7M5F"
         run: npm run build
 
       - name: Upload artifact
