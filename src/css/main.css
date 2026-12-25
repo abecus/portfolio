@@ -915,6 +915,13 @@ body,
     grid-template-columns: repeat(2, 336px);
   }
 }
+@media screen and (min-width: 1168px) {
+  /* Three 336px cards + two 1rem gaps fit once the container
+     reaches 1040px. */
+  .projects__items {
+    grid-template-columns: repeat(3, 336px);
+  }
+}
 @media screen and (min-width: 1520px) {
   /* Four 336px cards + three 1rem gaps fit once the container
      reaches its 87rem cap. */
