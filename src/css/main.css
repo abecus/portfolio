@@ -108,7 +108,8 @@ body,
 }
 .home__content .top-line .name {
   margin: 0;
-  font-size: 4.5rem;
+  /* Mobile base size: 10% smaller than the original 4.5rem. */
+  font-size: 4.05rem;
   line-height: 1.05;
 }
 .home__content .top-line .name__last {
@@ -117,7 +118,8 @@ body,
 }
 .home__content .top-line__typed {
   margin: 0;
-  font-size: 2.5rem;
+  /* Mobile base size: 10% smaller than the original 2.5rem. */
+  font-size: 2.25rem;
   line-height: 1.15;
 }
 .home__bio {
