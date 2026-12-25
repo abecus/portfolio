@@ -6,6 +6,7 @@
 
 /* Theme variables: light by default, dark via body.dark */
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --surface: rgb(229.5, 229.5, 229.5);
   --text: #000000;
@@ -1028,12 +1029,10 @@ body {
 .social-icons--fixed a:hover {
   color: var(--accent);
 }
-html::-webkit-scrollbar {
-  width: 10px;
-  height: auto;
+html {
+  scrollbar-color: var(--accent) var(--bg);
 }
-
-html::-webkit- {
+html::-webkit-scrollbar {
   width: 10px;
   height: auto;
 }
@@ -1045,6 +1044,20 @@ html::-webkit-scrollbar-thumb {
 
 html::-webkit-scrollbar-track {
   background-color: var(--bg);
+}
+
+/* The scrollbar pseudo-element lives on html, so the dark variables
+   defined on body.dark never reach it. Mirror the dark values when
+   body is dark (also covers Firefox's scrollbar-color and native UI). */
+html:has(body.dark) {
+  color-scheme: dark;
+  scrollbar-color: #ff8c00 #000000;
+}
+html:has(body.dark)::-webkit-scrollbar-thumb {
+  background: #ff8c00;
+}
+html:has(body.dark)::-webkit-scrollbar-track {
+  background-color: #000000;
 }
 
 .text-secondary {
