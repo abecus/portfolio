@@ -1,6 +1,6 @@
 import React from "react";
 import { useFetchFromFirebase } from "../data";
-import ReactMarkdown from "react-markdown";
+import PythagorasTree from "./PythagorasTree";
 
 const months = [
   "Jan",
@@ -22,34 +22,54 @@ function get_date_to_show(start_date_string, end_date_string) {
     // special case for one month jobs
     return start_date_string;
   } else {
-    return start_date_string + " - " + end_date_string;
+    return start_date_string + " – " + end_date_string;
   }
 }
 
-function get_diff_date_to_show(start_date_object, end_date_object) {
-  var all_diff_months = month_diff(start_date_object, end_date_object);
-  var diff_month = all_diff_months % 12;
-  var diff_year = Math.floor(all_diff_months / 12);
-  var result = "";
-  if (diff_year > 0) {
-    result += " " + diff_year + (diff_year > 1 ? " years " : " year ");
+// Job descriptions store newlines as literal "\n" and bullets as "* • ".
+// Split into paragraphs and bullet lists instead of dumping the raw text.
+function jobBlocks(desc) {
+  const lines = desc.replaceAll("\\n", "\n").split("\n");
+  const blocks = [];
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) continue;
+    if (t.startsWith("* ") || t.startsWith("•")) {
+      const item = t.replace(/^\*\s*/, "").replace(/^•\s*/, "");
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === "ul") last.items.push(item);
+      else blocks.push({ type: "ul", items: [item] });
+    } else {
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === "p") last.items[0] += " " + t;
+      else blocks.push({ type: "p", items: [t] });
+    }
   }
-  if (diff_month > 0) {
-    result += diff_month + (diff_month > 1 ? " months" : " month");
-  }
-  // console.log(result);
-  return result;
+  return blocks;
 }
 
-function month_diff(d1, d2) {
-  const yearsDifference = d2.getFullYear() - d1.getFullYear();
-  const monthsDifference = d2.getMonth() - d1.getMonth();
-  const daysDifference = d2.getDate() - d1.getDate();
-  let months = monthsDifference + yearsDifference * 12;
-  if (daysDifference > 0) {
-    months++;
-  }
-  return months;
+// Company logos, keyed by the company name normalized
+// (lowercased, non-alphanumeric characters removed).
+const companyLogos = {
+  bookingcom: "booking.svg",
+  booking: "booking.svg",
+  meta: "meta.svg",
+  facebook: "meta.svg",
+  expediagroup: "expedia.svg",
+  expedia: "expedia.svg",
+  league11: "league11.svg",
+  careerlauncher: "careerlauncher.svg",
+};
+
+function logoFor(company) {
+  const key = company.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (companyLogos[key]) return companyLogos[key];
+  if (key.includes("booking")) return companyLogos.booking;
+  if (key.includes("expedia")) return companyLogos.expedia;
+  if (key.includes("meta") || key.includes("facebook")) return companyLogos.meta;
+  if (key.includes("league11")) return companyLogos.league11;
+  if (key.includes("careerlauncher")) return companyLogos.careerlauncher;
+  return null;
 }
 
 function get_month_and_year(date_object) {
@@ -62,34 +82,16 @@ function get_month_and_year(date_object) {
 export default function About() {
   const { data: jobs, loading } = useFetchFromFirebase("jobs", ["id", "desc"]);
   return (
-    <section className="about" id="about">
-      <div className="about__boi-image">
-        <div className="about__bio">
-          <h1 className="text-secondary">WHOAMI</h1>
-          <p>I'm Abdul Salam.</p>
-          <p>
-            I graduated from Delhi Technological University, India with a degree
-            in Engineering Physics with major in Electronics and minor in
-            Robotics.
-          </p>
-          <p>
-            I'm always in for learning new stuff. I enjoy Solving complex
-            problems and have sound background knowledge of different fields
-            such as Robotics, Mathematics, and Physics.
-          </p>
-          <p>
-            I have maintained and developed multiple projects from scratch,
-            carrying the development of its' back-end and front-end codebase.
-          </p>
-          <p>
-            If you are trying to solve something complex, let's work together to
-            solve that. Also, don’t hesitate if you want to ask me anything or
-            if you just want to contact me.
-          </p>
-        </div>
+    <section className="work" id="work">
+      <div className="work__bio-image">
+        <h1 className="text-secondary">Work experience</h1>
       </div>
 
-      <div className="jobs">
+      <div className="work__fractal">
+        <PythagorasTree />
+      </div>
+
+      <div className="timeline">
         {loading
           ? "Loading..."
           : jobs.map((job, index) => {
@@ -107,22 +109,42 @@ export default function About() {
                 start_date,
                 end_date === "Jul 1998" ? "Present" : end_date
               );
-              let diff_date_to_show = get_diff_date_to_show(
-                start_date_raw,
-                end_date === "Jul 1998"? new Date() : end_date_raw
-              );
+              const logo = logoFor(job.company);
               return (
-                <div className="jobs__job" key={index}>
-                  <h2 className="text-secondary">{job.title}</h2>
-                  <h3>
-                    {job.company} • {job.employment_type}
-                  </h3>
-                  <h4 style={{ opacity: 0.75 }}>
-                    {date_to_show} • {diff_date_to_show}
-                  </h4>
-                  <h4 style={{ opacity: 0.75 }}>{job.place}</h4>
-                  <ReactMarkdown children={job.desc.replaceAll("\\n", "\n")} />
-                </div>
+                <article key={index}>
+                  <div className="job-head">
+                    {logo && (
+                      <img
+                        className="job-logo"
+                        src={`${process.env.PUBLIC_URL}/logos/${logo}`}
+                        alt={job.company}
+                      />
+                    )}
+                    <div className="job-info">
+                      <div className="job-title">
+                        <span className="job-dot" aria-hidden="true" />
+                        <h3>
+                          {job.title} — {job.company}
+                        </h3>
+                      </div>
+                      <p className="job-dates">
+                        {date_to_show}
+                        {job.place ? ` · ${job.place}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                  {jobBlocks(job.desc).map((block, blockIndex) =>
+                    block.type === "ul" ? (
+                      <ul key={blockIndex}>
+                        {block.items.map((item, itemIndex) => (
+                          <li key={itemIndex}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p key={blockIndex}>{block.items[0]}</p>
+                    )
+                  )}
+                </article>
               );
             })}
       </div>

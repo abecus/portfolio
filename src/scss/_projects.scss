@@ -25,11 +25,11 @@
   }
 
   &__items {
-    width: 80vw;
+    width: min(65rem, 90vw);
     margin: 2rem auto 0 auto;
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 2rem;
+    grid-gap: 1rem;
 
     &__item {
       background: change-shade(
@@ -42,70 +42,298 @@
       border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
 
       .title {
         font-size: 1.5rem;
-        padding: 0.5rem;
-        text-transform: capitalize;
+        padding: 1rem 0 0.4rem;
         color: $secondary-color;
       }
       .description {
-        padding: 0.5rem;
+        padding: 0;
         line-height: 1.3;
-        text-align: justify;
-      }
-
-      &::after {
-        content: "";
-        position: absolute;
-        top: 100%;
-        left: 0;
-        height: 100%;
-        width: 100%;
-        background-color: $secondary-color;
-        opacity: 0;
-        @include transition-ease;
-      }
-
-      &:hover {
-        &::after {
-          top: 0;
-          opacity: 0.9;
-        }
-        .projects__btn {
-          opacity: 1;
-        }
-      }
-
-      img {
-        width: 100%;
+        text-align: left;
       }
     }
   }
-  &__btns {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    z-index: 2;
-    display: grid;
-    // grid-template-columns: repeat(2, 1fr);
-    align-items: center;
-    text-align: center;
-  }
   &__btn {
-    opacity: 0;
-    color: set-text-color($secondary-color);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding: 0.75rem 0 0;
+    color: $secondary-color;
+    font-weight: 600;
     @include transition-ease;
+
+    &:hover {
+      text-decoration: underline;
+    }
 
     &__git {
       @include transition-ease;
-      &:hover {
-        color: set-text-color(set-text-color($secondary-color));
-        color: $primary-color;
-      }
     }
   }
+}
+
+// Project diagrams (ported from the Astro playground's ProjectDiagram).
+// Fixed height so card text aligns across the grid.
+.diagram {
+  margin: 0;
+  border: 1px solid
+    change-shade($color: $primary-color, $amount: 20%, $shade: "light");
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $primary-color;
+  height: 164px;
+  overflow: hidden;
+
+  > * {
+    height: 140px;
+  }
+}
+.diagram-grid {
+  display: grid;
+  gap: 2px;
+}
+.diagram-grid.chess {
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: auto;
+}
+.diagram-grid.chess .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: $ternary-color;
+  background: change-shade(
+    $color: $primary-color,
+    $amount: 10%,
+    $shade: "light"
+  );
+}
+.diagram-grid.chess .cell.dark {
+  background: $secondary-color;
+  color: $primary-color;
+}
+.diagram-grid.digit {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  aspect-ratio: 1;
+  width: auto;
+}
+.diagram-grid.digit .cell {
+  background: change-shade(
+    $color: $primary-color,
+    $amount: 10%,
+    $shade: "light"
+  );
+  border-radius: 2px;
+}
+.diagram-grid.digit .cell.on {
+  background: $secondary-color;
+}
+.diagram-grid.connect {
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  aspect-ratio: 7 / 6;
+  width: auto;
+}
+.diagram-grid.connect .disc {
+  border-radius: 50%;
+  background: change-shade(
+    $color: $primary-color,
+    $amount: 10%,
+    $shade: "light"
+  );
+}
+.diagram-grid.connect .disc.one {
+  background: $secondary-color;
+}
+.diagram-grid.connect .disc.two {
+  background: $ternary-color;
+}
+.diagram-grid.tictactoe {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  aspect-ratio: 1;
+  width: auto;
+}
+.diagram-grid.tictactoe .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid
+    change-shade($color: $primary-color, $amount: 20%, $shade: "light");
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $secondary-color;
+}
+.diagram-initials {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $secondary-color;
+}
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  justify-content: center;
+}
+.keyboard-row {
+  display: flex;
+  gap: 5px;
+}
+.keyboard-row .key {
+  flex: 1;
+  aspect-ratio: 2.2;
+  border: 1px solid
+    change-shade($color: $primary-color, $amount: 20%, $shade: "light");
+  border-radius: 4px;
+  background: change-shade(
+    $color: $primary-color,
+    $amount: 10%,
+    $shade: "light"
+  );
+}
+.keyboard-row .key.hot {
+  background: $secondary-color;
+  border-color: $secondary-color;
+}
+.terminal {
+  width: 100%;
+  height: 100%;
+  background: $ternary-color;
+  color: $primary-color;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  p {
+    margin: 0;
+  }
+  .prompt {
+    color: $secondary-color;
+    font-weight: 700;
+  }
+  .dim {
+    opacity: 0.7;
+  }
+  .ok {
+    color: $secondary-color;
+  }
+}
+.dip-scene {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+  width: 100%;
+  height: 140px;
+}
+.dip-image {
+  flex: 1;
+  border-radius: 6px;
+  border: 1px solid
+    change-shade($color: $primary-color, $amount: 20%, $shade: "light");
+  background: radial-gradient(
+    circle at 50% 50%,
+    $secondary-color 0%,
+    $secondary-color 25%,
+    change-shade($color: $primary-color, $amount: 10%, $shade: "light") 70%
+  );
+}
+.histogram {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+.histogram span {
+  width: 8px;
+  background: $secondary-color;
+  border-radius: 2px 2px 0 0;
+}
+.pong-scene {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border: 1px solid
+    change-shade($color: $primary-color, $amount: 20%, $shade: "light");
+  border-radius: 6px;
+  background: change-shade(
+    $color: $primary-color,
+    $amount: 10%,
+    $shade: "light"
+  );
+
+  .paddle {
+    position: absolute;
+    top: 50%;
+    width: 8px;
+    height: 34px;
+    transform: translateY(-50%);
+    background: $secondary-color;
+    border-radius: 4px;
+  }
+  .paddle.left {
+    left: 12px;
+  }
+  .paddle.right {
+    right: 12px;
+  }
+  .net {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    transform: translateX(-50%);
+    background: change-shade(
+      $color: $primary-color,
+      $amount: 20%,
+      $shade: "light"
+    );
+  }
+  .ball {
+    position: absolute;
+    left: 55%;
+    top: 40%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: $secondary-color;
+  }
+}
+.graph-scene,
+.tree-scene {
+  height: 140px;
+  width: 200px;
+  max-width: 100%;
+  display: block;
+}
+.graph-scene line,
+.tree-scene line {
+  stroke: change-shade($color: $primary-color, $amount: 20%, $shade: "light");
+  stroke-width: 2;
+}
+.graph-scene circle,
+.tree-scene circle {
+  fill: $secondary-color;
 }
 
 // .social-icons {

@@ -2,7 +2,6 @@ import "./css/main.css";
 import React from "react";
 import Home from "./components/home";
 import Projects from "./components/projects";
-import Mail from "./components/mail";
 import Footer from "./components/footer";
 import About from "./components/about";
 import Blogs from "./components/blogs";
@@ -19,7 +18,6 @@ function App() {
       <About />
       <Projects />
       <Blogs />
-      <Mail />
       <Footer />
     </div>
   );

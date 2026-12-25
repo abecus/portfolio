@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { navbarLinks } from "../data";
+import ThemeToggle from "./themeToggle";
 
 function Navbar() {
   const [showMenu, setShowMenu] = useState(false);
@@ -62,6 +63,13 @@ function Navbar() {
               </li>
             );
           })}
+          <li
+            className={`menu-nav__item theme-toggle-item${
+              showMenu ? " open" : ""
+            }`}
+          >
+            <ThemeToggle />
+          </li>
         </ul>
       </nav>
     </div>

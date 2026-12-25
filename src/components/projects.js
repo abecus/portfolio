@@ -2,6 +2,8 @@ import React from "react";
 // import { projectToShow } from "../data";
 import { FaGithub } from "react-icons/fa";
 import { useFetchFromFirebase } from "../data";
+import ProjectDiagram from "./ProjectDiagram";
+import HilbertCurve from "./HilbertCurve";
 
 export default function Projects() {
   // const gitHub_url = "https://api.github.com/users/abecus/repos";
@@ -29,6 +31,9 @@ export default function Projects() {
 
   return (
     <div className="projects" id="projects">
+      <div className="projects__fractal">
+        <HilbertCurve />
+      </div>
       <div className="projects__bio-image">
         <h1 className="text-secondary">My Projects</h1>
       </div>
@@ -39,19 +44,23 @@ export default function Projects() {
               const { id, name, html_url, description } = repo;
               return (
                 <div key={id} className="projects__items__item">
-                  {/* <img src="" alt=""/> */}
-                  <h2 className="title">{name.replaceAll("-", " ")}</h2>
+                  <ProjectDiagram slug={name.toLowerCase()} name={name} />
+                  <h2 className="title">
+                    {name
+                      .replaceAll("-", " ")
+                      .split(" ")
+                      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                      .join(" ")}
+                  </h2>
                   <p className="description">{description}</p>
-                  <div className="projects__btns">
-                    <a
-                      href={html_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="projects__btn"
-                    >
-                      <FaGithub className="projects__btn__git" size={30} />
-                    </a>
-                  </div>
+                  <a
+                    href={html_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="projects__btn"
+                  >
+                    <FaGithub className="projects__btn__git" size={20} /> View code
+                  </a>
                 </div>
               );
             })}

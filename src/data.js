@@ -7,8 +7,8 @@ export const navbarLinks = [
     name: "Home",
   },
   {
-    ref: "#about",
-    name: "About",
+    ref: "#work",
+    name: "Work",
   },
   {
     ref: "#projects",
@@ -16,11 +16,7 @@ export const navbarLinks = [
   },
   {
     ref: "#blog",
-    name: "blog",
-  },
-  {
-    ref: "#contact",
-    name: "contact",
+    name: "blogs",
   },
   {
     ref: "https://drive.google.com/file/d/1hfYUFAmMR0ULHEKGkQNfmyJSwvO7kJsw/view?usp=sharing",
@@ -153,14 +149,21 @@ export const useFetchFromFirebase = (collectionName, orderBy = []) => {
   const getData = async () => {
     let response = firebase.firestore().collection(collectionName);
     if (orderBy.length !== 0) response = response.orderBy(...orderBy);
-    response.get().then((data) => {
-      let items = [];
-      data.forEach((doc) => {
-        items.push(doc.data());
+    response
+      .get()
+      .then((data) => {
+        let items = [];
+        data.forEach((doc) => {
+          items.push(doc.data());
+        });
+        setData(items);
+        setLoading(false);
+      })
+      .catch(() => {
+        // Fetch failed (offline, rules, ...): settle instead of spinning
+        // on "Loading..." forever.
+        setLoading(false);
       });
-      setData(items);
-      setLoading(false);
-    });
   };
 
   useEffect(() => {

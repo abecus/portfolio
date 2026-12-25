@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <meta name="description" author="Abdul Salam" />
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.1.9/lib/p5.js"></script>
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
@@ -24,6 +23,20 @@
     <title>Abdul Salam</title>
   </head>
   <body>
+    <script>
+      // Apply the saved theme, or the system preference on first visit,
+      // before React mounts so the first paint uses the right theme.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark =
+            saved === "dark" || saved === "light"
+              ? saved === "dark"
+              : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.body.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="background"></div>
     <div id="root"></div>

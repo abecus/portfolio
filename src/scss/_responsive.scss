@@ -7,13 +7,7 @@
   }
 
   .home {
-    padding-top: 35vh;
-    h2 {
-      padding-left: 4rem;
-    }
-
     .top-line {
-      padding-left: 4rem;
       .name {
         font-size: 5rem;
       }
@@ -48,7 +42,7 @@
     }
   }
 
-  .about {
+  .work {
     font-size: 1.2rem;
   }
 
@@ -73,38 +67,11 @@
     }
   }
 
-  .contact {
-    font-size: 1.2rem;
-    &__list {
-      font-size: 1.2rem;
-      grid-template-columns: repeat(2, 1fr);
-    }
-    &__container {
-      width: 80vw;
-      .form input,
-      .form textarea {
-        font-size: 1.2rem;
-      }
-      .button-container {
-        button {
-          font-size: 1.2rem;
-        }
-      }
-    }
-  }
 }
 
 @include media-lg {
   .home {
-    // .logo {
-    //   visibility: visible;
-    // }
-    h2 {
-      padding-left: 6rem;
-    }
-
     .top-line {
-      padding-left: 6rem;
       .name {
         font-size: 6rem;
       }
@@ -119,12 +86,6 @@
       grid-template-columns: repeat(3, 1fr);
     }
   }
-  .contact__list {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  // .contact {
-  //   width: 70vw;
-  // }
 }
 
 @include media-xl {
@@ -135,7 +96,4 @@
     width: 80vw;
     grid-template-columns: repeat(2, 1fr);
   }
-  // .contact {
-  //   width: 80vw;
-  // }
 }

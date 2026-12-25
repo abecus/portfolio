@@ -1,11 +1,15 @@
 import React from "react";
 import { useFetchFromFirebase } from "../data";
+import DragonCurve from "./DragonCurve";
 
 export default function MyBlogs() {
   const { data: blogs, loading } = useFetchFromFirebase("blogs", ["id", "asc"]);
 
   return (
     <div className="blogs" id="blog">
+      <div className="blogs__fractal">
+        <DragonCurve />
+      </div>
       <div className="blogs__bio-image">
         <h1 className="text-secondary">My Blogs</h1>
       </div>
