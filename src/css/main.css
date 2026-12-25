@@ -381,8 +381,10 @@ body,
 }
 .work .timeline {
   /* Same width and top margin as .blogs__items, so the Work section
-     has the same side padding as the Blogs section. */
-  width: 65vw;
+     has the same side padding as the Blogs section. The calc() floor
+     keeps the left edge at least 4rem from the viewport edge, so the
+     timeline never slides under the fixed bottom-left social icons. */
+  width: min(65vw, calc(100vw - 8rem));
   margin: 2rem auto 0 auto;
   border-left: 2px solid var(--text-muted);
   padding-left: 1.5rem;
@@ -485,7 +487,9 @@ body,
   text-transform: uppercase;
 }
 .projects__items {
-  width: min(65rem, 90vw);
+  /* As wide as possible, but the left edge never drops below 4rem,
+     so cards never slide under the fixed bottom-left social icons. */
+  width: min(65rem, calc(100vw - 8rem));
   margin: 2rem auto 0 auto;
   display: grid;
   grid-template-columns: 1fr;
@@ -798,7 +802,9 @@ body,
   text-transform: uppercase;
 }
 .blogs__items {
-  width: 65vw;
+  /* Left edge never drops below 4rem, so blog items never slide
+     under the fixed bottom-left social icons. */
+  width: min(65vw, calc(100vw - 8rem));
   margin: 2rem auto 0 auto;
   display: grid;
   grid-template-rows: 1fr;
