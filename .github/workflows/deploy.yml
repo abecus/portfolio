@@ -49,6 +49,9 @@ jobs:
           REACT_APP_FIREBASE_MEASUREMENT_ID: "G-S0Q6MS7M5F"
         run: npm run build
 
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
