@@ -27,7 +27,9 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # react-scripts 5 needs Node 20 (newer Node 22 builds crash it
+          # at startup via OpenSSL 3.5's removed legacy provider).
+          node-version: 20
           cache: npm
 
       - name: Install dependencies
