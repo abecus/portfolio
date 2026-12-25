@@ -813,6 +813,9 @@ body,
   grid-template-rows: 1fr;
   grid-gap: 2rem;
   justify-content: center;
+  /* Fixed-size cards: the row gains a second card only when another
+     624px card actually fits, so cards never stretch. */
+  grid-template-columns: repeat(1, min(624px, 100%));
 }
 .blogs__items__item {
   display: grid;
@@ -895,7 +898,7 @@ body,
   }
   .blogs__items {
     font-size: 1.2rem;
-    width: 60vw;
+    width: min(60vw, calc(100vw - 8rem));
   }
   .work .timeline {
     width: 60vw;
@@ -934,8 +937,8 @@ body,
     height: 20vh;
   }
   .blogs__items {
-    width: 80vw;
-    grid-template-columns: repeat(2, 1fr);
+    width: min(80vw, calc(100vw - 8rem));
+    grid-template-columns: repeat(2, 624px);
   }
   .work .timeline {
     width: 80vw;
