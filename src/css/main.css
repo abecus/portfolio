@@ -381,7 +381,8 @@ body,
 }
 .work .timeline {
   width: min(60vw, 78ch);
-  margin: 4rem auto 0 auto;
+  /* Same top margin as .projects__items and .blogs__items. */
+  margin: 2rem auto 0 auto;
   border-left: 2px solid var(--text-muted);
   padding-left: 1.5rem;
 }
