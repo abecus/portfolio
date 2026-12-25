@@ -380,11 +380,12 @@ body,
   z-index: 1;
 }
 .work .timeline {
-  /* Same width and top margin as .blogs__items, so the Work section
-     has the same side padding as the Blogs section. The calc() floor
-     keeps the left edge at least 4rem from the viewport edge, so the
-     timeline never slides under the fixed bottom-left social icons. */
-  width: min(65vw, calc(100vw - 8rem));
+  /* Same container width and top margin as .projects__items, so the
+     Work section has the same side padding as the Projects section.
+     The calc() floor keeps the left edge at least 4rem from the
+     viewport edge, so the timeline never slides under the fixed
+     bottom-left social icons. */
+  width: min(87rem, calc(100vw - 8rem));
   margin: 2rem auto 0 auto;
   border-left: 2px solid var(--text-muted);
   padding-left: 1.5rem;
@@ -900,9 +901,6 @@ body,
     font-size: 1.2rem;
     width: min(60vw, calc(100vw - 8rem));
   }
-  .work .timeline {
-    width: 60vw;
-  }
   .blogs__items__item {
     grid-template-columns: auto 27%;
     grid-template-areas: "row-2 row-1";
@@ -939,9 +937,6 @@ body,
   .blogs__items {
     width: min(80vw, calc(100vw - 8rem));
     grid-template-columns: repeat(2, 624px);
-  }
-  .work .timeline {
-    width: 80vw;
   }
 }
 body {
