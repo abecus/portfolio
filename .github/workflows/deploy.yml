@@ -9,7 +9,7 @@ name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: [design]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
