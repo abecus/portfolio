@@ -88,8 +88,9 @@ export default function footer() {
     const tick = () => {
       const to = row.getBoundingClientRect();
       const from = fixed.getBoundingClientRect();
-      const baseLeft = 16; // CSS left: 1rem
-      const baseTop = window.innerHeight - 16 - fixed.offsetHeight; // bottom: 1rem
+      // Resting position with CSS right: 1rem, bottom: 1rem
+      const baseLeft = window.innerWidth - 16 - fixed.offsetWidth;
+      const baseTop = window.innerHeight - 16 - fixed.offsetHeight;
       fixed.style.transform = `translate(${to.left - baseLeft}px, ${
         to.top - baseTop
       }px)`;
