@@ -1,25 +1,23 @@
 name: Deploy site to GitHub Pages
 
+# Pages for this repo is configured to deploy from the gh-pages branch
+# (the built-in pages-build-deployment workflow serves it), so this
+# workflow builds the app and publishes the build output to that branch.
+# The previous actions/deploy-pages version never ran a single step on
+# any of its 15 runs — the job failed at queue time, before any runner
+# was assigned — so it is replaced with the branch-publishing flow.
+
 on:
   push:
     branches: [design]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  contents: write
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,14 +47,8 @@ jobs:
           REACT_APP_FIREBASE_MEASUREMENT_ID: "G-S0Q6MS7M5F"
         run: npm run build
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Publish build to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: build
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
